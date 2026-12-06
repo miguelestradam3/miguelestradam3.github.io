@@ -10,30 +10,40 @@
   <meta name="title" content="Miguel Estrada | Web Developer & Software Engineer">
   <meta name="description" content="Portfolio of Miguel Estrada, a Software Engineering student and Full-Stack Web Developer specializing in modern web applications, responsive design, and user-centered solutions.">
   <meta name="keywords" content="Miguel Estrada, Miguel Estrada Portfolio, Software Engineer, Software Engineering Student, Full Stack Developer, Front End Developer, Back End Developer, Web Developer, Portfolio, HTML, CSS, JavaScript, TypeScript, Bootstrap, jQuery, React, Node.js, PHP, MySQL, SQL, Git, GitHub, Responsive Web Design, UI Design, Web Applications, Software Development">
+  <meta name="theme-color" content="#10131f">
+
+  <!-- Favicons and device icons -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="assets/img/safari-pinned-tab.svg" color="#35c9f4">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://miguelestradam3.github.io/">
   <meta property="og:title" content="Miguel Estrada | Web Developer & Software Engineer">
   <meta property="og:description" content="Explore my portfolio featuring web development projects, technical skills, and experience in building responsive, user-friendly applications.">
-  <meta property="og:image" content="https://miguelestradam3.github.io/assets/img/me.jpg">
+  <meta property="og:image" content="https://miguelestradam3.github.io/assets/img/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Miguel Estrada Portfolio Preview">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Miguel Estrada portfolio with an M logo">
   <meta property="og:site_name" content="Miguel Estrada Portfolio">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter / X -->
   <meta name="author" content="Miguel Estrada">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0d6efd">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://miguelestradam3.github.io/">
   <meta name="twitter:title" content="Miguel Estrada | Web Developer & Software Engineer">
   <meta name="twitter:description" content="Explore my portfolio featuring web development projects, technical skills, and experience building modern web applications.">
-  <meta name="twitter:image" content="https://miguelestradam3.github.io/assets/img/me.jpg">
+  <meta name="twitter:image" content="https://miguelestradam3.github.io/assets/img/social-preview.png">
+  <meta name="twitter:image:alt" content="Miguel Estrada portfolio with an M logo">
 
   <!-- Canonical -->
   <link rel="canonical" href="https://miguelestradam3.github.io/">
@@ -134,32 +144,56 @@
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row justify-content-center">
-          <div class="col-lg-10">
+          <div class="col-12">
             <div class="stats-wrapper">
               <div class="stats-item" data-aos="zoom-in" data-aos-delay="150">
                 <div class="icon-wrapper">
                   <i class="bi bi-emoji-smile"></i>
                 </div>
-                <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Happy Clients</p>
+                <span data-github-stat="repos" aria-live="polite">Loading…</span>
+                <p>Public repositories</p>
               </div><!-- End Stats Item -->
 
               <div class="stats-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="icon-wrapper">
                   <i class="bi bi-journal-richtext"></i>
                 </div>
-                <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Projects</p>
+                <span data-github-stat="followers" aria-live="polite">Loading…</span>
+                <p>GitHub followers</p>
               </div><!-- End Stats Item -->
 
               <div class="stats-item" data-aos="zoom-in" data-aos-delay="250">
                 <div class="icon-wrapper">
-                  <i class="bi bi-headset"></i>
+                <i class="bi bi-star-fill"></i>
                 </div>
-                <span data-purecounter-start="0" data-purecounter-end="24" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Hours of support per day</p>
+                <span data-github-stat="stars" aria-live="polite">Loading…</span>
+                <p>Stars on original repositories</p>
               </div><!-- End Stats Item -->
 
+              <div class="stats-item" data-aos="zoom-in" data-aos-delay="300">
+                <div class="icon-wrapper">
+                  <i class="bi bi-code-slash"></i>
+                </div>
+                <span data-github-stat="languages" aria-live="polite">Loading…</span>
+                <p>Distinct primary languages</p>
+              </div><!-- End Stats Item -->
+
+              <div class="stats-item" data-aos="zoom-in" data-aos-delay="350">
+                <div class="icon-wrapper">
+                  <i class="bi bi-trophy"></i>
+                </div>
+                <span data-github-stat="language" aria-live="polite">Loading…</span>
+                <p>Most common primary language</p>
+              </div><!-- End Stats Item -->
+
+            </div>
+
+            <div class="github-activity" data-aos="fade-up">
+              <h3>GitHub activity</h3>
+              <a href="https://github.com/miguelestradam3" target="_blank" rel="noopener noreferrer" aria-label="View Miguel's GitHub contribution activity">
+                <img src="https://ghchart.rshah.org/miguelestradam3" alt="GitHub contribution activity heatmap for the past year" loading="lazy">
+              </a>
+              <p>Public contributions over the past year</p>
             </div>
           </div>
         </div>
@@ -590,7 +624,6 @@
   <!-- Vendor JS Files -->
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
 
   <!-- Main JS File -->

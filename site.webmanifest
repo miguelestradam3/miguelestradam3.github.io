@@ -1,0 +1,21 @@
+{
+  "name": "Miguel Estrada | Portfolio",
+  "short_name": "Miguel Estrada",
+  "description": "Portfolio of Miguel Estrada, Web Developer and Software Engineer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#10131f",
+  "theme_color": "#10131f",
+  "icons": [
+    {
+      "src": "assets/img/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

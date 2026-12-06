@@ -100,9 +100,90 @@
   }
 
   /**
-   * Initiate Pure Counter
+   * Load public GitHub profile and repository statistics.
    */
-  new PureCounter();
+  async function loadGitHubStats() {
+    const statElements = document.querySelectorAll('[data-github-stat]');
+    if (!statElements.length) return;
+
+    const username = 'miguelestradam3';
+    const cacheKey = `github-stats-v2-${username}`;
+    const cacheDuration = 60 * 60 * 1000;
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (cached && Date.now() - cached.timestamp < cacheDuration) {
+        updateGitHubStats(cached.stats);
+        return;
+      }
+    } catch (error) {
+      // Continue with a fresh request if local storage is unavailable.
+    }
+
+    try {
+      const headers = { Accept: 'application/vnd.github+json' };
+      const profileResponse = await fetch(`https://api.github.com/users/${username}`, { headers });
+      if (!profileResponse.ok) throw new Error(`GitHub profile request failed (${profileResponse.status})`);
+      const profile = await profileResponse.json();
+
+      let repositories = [];
+      let page = 1;
+      while (true) {
+        const repositoriesResponse = await fetch(
+          `https://api.github.com/users/${username}/repos?per_page=100&page=${page}&type=owner`,
+          { headers }
+        );
+        if (!repositoriesResponse.ok) throw new Error(`GitHub repositories request failed (${repositoriesResponse.status})`);
+        const pageOfRepositories = await repositoriesResponse.json();
+        repositories = repositories.concat(pageOfRepositories);
+        if (pageOfRepositories.length < 100) break;
+        page += 1;
+      }
+
+      const stats = {
+        repos: profile.public_repos,
+        followers: profile.followers,
+        stars: repositories.reduce((total, repository) => {
+          return total + (repository.fork ? 0 : repository.stargazers_count);
+        }, 0),
+        languages: 0,
+        language: '—'
+      };
+
+      const languageCounts = repositories.reduce((counts, repository) => {
+        if (!repository.fork && repository.language) {
+          counts[repository.language] = (counts[repository.language] || 0) + 1;
+        }
+        return counts;
+      }, {});
+      const languages = Object.entries(languageCounts).sort((a, b) => b[1] - a[1]);
+      stats.languages = languages.length;
+      if (languages.length) stats.language = languages[0][0];
+
+      updateGitHubStats(stats);
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), stats }));
+      } catch (error) {
+        // The live values are already displayed; caching is optional.
+      }
+    } catch (error) {
+      statElements.forEach(element => {
+        element.textContent = '—';
+        element.setAttribute('aria-label', 'GitHub statistic unavailable');
+      });
+      console.error('Unable to load GitHub statistics:', error);
+    }
+  }
+
+  function updateGitHubStats(stats) {
+    document.querySelectorAll('[data-github-stat]').forEach(element => {
+      const value = stats[element.dataset.githubStat];
+      if (Number.isFinite(value)) element.textContent = value.toLocaleString();
+      else if (typeof value === 'string') element.textContent = value;
+    });
+  }
+
+  loadGitHubStats();
 
   /**
    * Animate the skills items on reveal
