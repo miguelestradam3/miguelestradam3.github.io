@@ -124,9 +124,11 @@
   /**
    * Initiate glightbox
    */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
+  if (typeof GLightbox === 'function') {
+    GLightbox({
+      selector: '.glightbox'
+    });
+  }
 
   /**
    * Init isotope layout and filters
@@ -201,23 +203,44 @@
   /**
    * Navmenu Scrollspy
    */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
+  const navmenulinks = [...document.querySelectorAll('#navmenu a[href^="#"]')];
+  let scrollspyFrame = null;
 
   function navmenuScrollspy() {
-    navmenulinks.forEach(navmenulink => {
-      if (!navmenulink.hash) return;
-      let section = document.querySelector(navmenulink.hash);
-      if (!section) return;
-      let position = window.scrollY + 200;
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
-        navmenulink.classList.add('active');
+    scrollspyFrame = null;
+    const sections = navmenulinks.map(link => ({
+      link,
+      section: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+    })).filter(item => item.section);
+
+    if (!sections.length) return;
+
+    // Use a viewport position so scrollspy remains correct with responsive layouts
+    // and sections whose heights change after images or animations load.
+    const activationLine = Math.min(200, window.innerHeight * 0.35);
+    let current = sections[0];
+
+    for (const item of sections) {
+      if (item.section.getBoundingClientRect().top <= activationLine) {
+        current = item;
       } else {
-        navmenulink.classList.remove('active');
+        break;
       }
-    })
+    }
+
+    navmenulinks.forEach(link => {
+      link.classList.toggle('active', link === current.link);
+    });
   }
-  window.addEventListener('load', navmenuScrollspy);
-  document.addEventListener('scroll', navmenuScrollspy);
+
+  function scheduleNavmenuScrollspy() {
+    if (scrollspyFrame !== null) return;
+    scrollspyFrame = window.requestAnimationFrame(navmenuScrollspy);
+  }
+
+  window.addEventListener('load', scheduleNavmenuScrollspy);
+  window.addEventListener('scroll', scheduleNavmenuScrollspy, { passive: true });
+  window.addEventListener('resize', scheduleNavmenuScrollspy);
+  window.addEventListener('hashchange', scheduleNavmenuScrollspy);
 
 })();

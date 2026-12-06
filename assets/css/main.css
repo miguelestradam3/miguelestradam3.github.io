@@ -232,10 +232,18 @@ h6 {
   color: var(--nav-hover-color);
 }
 
+.navmenu a.active {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--nav-hover-color), transparent 35%);
+}
+
 .navmenu a:hover .navicon,
 .navmenu .active .navicon,
 .navmenu .active:focus .navicon {
   color: var(--accent-color);
+}
+
+.navmenu a.active .navicon {
+  filter: drop-shadow(0 0 5px var(--accent-color));
 }
 
 .navmenu .active .toggle-dropdown,
