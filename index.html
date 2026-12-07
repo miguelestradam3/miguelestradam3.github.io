@@ -65,7 +65,7 @@
 
 <body class="index-page">
 
-  <header id="header" class="header dark-background d-flex flex-column justify-content-center">
+  <header id="header" class="header dark-background d-flex flex-column justify-content-start">
     <i class="header-toggle d-xl-none bi bi-list"></i>
 
     <div class="header-container d-flex flex-column align-items-start">
@@ -74,6 +74,7 @@
           <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
           <li><a href="#skills"><i class="bi bi-person navicon"></i>Skills</a></li>
           <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i>Resume</a></li>
+          <li><a href="#footer"><i class="bi bi-envelope navicon"></i>Contact</a></li>
         </ul>
       </nav>
 
@@ -139,61 +140,67 @@
     </section><!-- /Hero Section -->
 
     <!-- Stats Section -->
-    <section id="stats" class="stats section light-background">
+    <section id="stats" class="stats section">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="github-stats-panel">
+          <div class="section-title github-stats-title">
+            <h2>GitHub Overview</h2>
+            <p>A snapshot of my public repositories, languages, and contribution activity.</p>
+          </div>
 
-        <div class="row justify-content-center">
-          <div class="col-12">
-            <div class="stats-wrapper">
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="150">
-                <div class="icon-wrapper">
-                  <i class="bi bi-emoji-smile"></i>
-                </div>
-                <span data-github-stat="repos" aria-live="polite">Loading…</span>
-                <p>Public repositories</p>
-              </div><!-- End Stats Item -->
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <div class="stats-wrapper">
+                <div class="stats-item" data-aos="zoom-in" data-aos-delay="150">
+                  <div class="icon-wrapper">
+                    <i class="bi bi-emoji-smile"></i>
+                  </div>
+                  <span data-github-stat="repos" aria-live="polite">Loading…</span>
+                  <p>Public repositories</p>
+                </div><!-- End Stats Item -->
 
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="200">
-                <div class="icon-wrapper">
-                  <i class="bi bi-journal-richtext"></i>
-                </div>
-                <span data-github-stat="followers" aria-live="polite">Loading…</span>
-                <p>GitHub followers</p>
-              </div><!-- End Stats Item -->
+                <div class="stats-item" data-aos="zoom-in" data-aos-delay="200">
+                  <div class="icon-wrapper">
+                    <i class="bi bi-journal-richtext"></i>
+                  </div>
+                  <span data-github-stat="followers" aria-live="polite">Loading…</span>
+                  <p>GitHub followers</p>
+                </div><!-- End Stats Item -->
 
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="250">
-                <div class="icon-wrapper">
-                <i class="bi bi-star-fill"></i>
-                </div>
-                <span data-github-stat="stars" aria-live="polite">Loading…</span>
-                <p>Stars on original repositories</p>
-              </div><!-- End Stats Item -->
+                <div class="stats-item" data-aos="zoom-in" data-aos-delay="250">
+                  <div class="icon-wrapper">
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span data-github-stat="stars" aria-live="polite">Loading…</span>
+                  <p>Stars on original repositories</p>
+                </div><!-- End Stats Item -->
 
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="300">
-                <div class="icon-wrapper">
-                  <i class="bi bi-code-slash"></i>
-                </div>
-                <span data-github-stat="languages" aria-live="polite">Loading…</span>
-                <p>Distinct primary languages</p>
-              </div><!-- End Stats Item -->
+                <div class="stats-item" data-aos="zoom-in" data-aos-delay="300">
+                  <div class="icon-wrapper">
+                    <i class="bi bi-code-slash"></i>
+                  </div>
+                  <span data-github-stat="languages" aria-live="polite">Loading…</span>
+                  <p>Distinct primary languages</p>
+                </div><!-- End Stats Item -->
 
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="350">
-                <div class="icon-wrapper">
-                  <i class="bi bi-trophy"></i>
-                </div>
-                <span data-github-stat="language" aria-live="polite">Loading…</span>
-                <p>Most common primary language</p>
-              </div><!-- End Stats Item -->
+                <div class="stats-item" data-aos="zoom-in" data-aos-delay="350">
+                  <div class="icon-wrapper">
+                    <i class="bi bi-trophy"></i>
+                  </div>
+                  <span data-github-stat="language" aria-live="polite">Loading…</span>
+                  <p>Most common primary language</p>
+                </div><!-- End Stats Item -->
 
-            </div>
+              </div>
 
-            <div class="github-activity" data-aos="fade-up">
-              <h3>GitHub activity</h3>
-              <a href="https://github.com/miguelestradam3" target="_blank" rel="noopener noreferrer" aria-label="View Miguel's GitHub contribution activity">
-                <img src="https://ghchart.rshah.org/miguelestradam3" alt="GitHub contribution activity heatmap for the past year" loading="lazy">
-              </a>
-              <p>Public contributions over the past year</p>
+              <div class="github-activity" data-aos="fade-up">
+                <h3>GitHub activity</h3>
+                <a href="https://github.com/miguelestradam3" target="_blank" rel="noopener noreferrer" aria-label="View Miguel's GitHub contribution activity">
+                  <img src="https://ghchart.rshah.org/miguelestradam3" alt="GitHub contribution activity heatmap for the past year" loading="lazy">
+                </a>
+                <p>Public contributions over the past year</p>
+              </div>
             </div>
           </div>
         </div>
@@ -430,7 +437,7 @@
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
-                  <div class="skill-tooltip">On hakkoda, AWS was used as one of the steps in data management (For example, Lambda functions)</div>
+                  <div class="skill-tooltip">On hakkoda, AWS was used as one of the steps in data management</div>
                 </div>
 
               </div>
@@ -508,6 +515,30 @@
                       <h4>Email Marketing Campaigns</h4>
                     </div>
                   </div>
+                  <div class="col-md-12" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-box d-flex align-items-center">
+                      <i class="bi bi-check"></i>
+                      <h4>Customer Support &amp; Case Resolution</h4>
+                    </div>
+                  </div>
+                  <div class="col-md-12" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-box d-flex align-items-center">
+                      <i class="bi bi-check"></i>
+                      <h4>Campaign Production &amp; Quality Assurance</h4>
+                    </div>
+                  </div>
+                  <div class="col-md-12" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-box d-flex align-items-center">
+                      <i class="bi bi-check"></i>
+                      <h4>SQL &amp; Database Management</h4>
+                    </div>
+                  </div>
+                  <div class="col-md-12" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-box d-flex align-items-center">
+                      <i class="bi bi-check"></i>
+                      <h4>Cloud Data Workflows</h4>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -523,7 +554,9 @@
                 <h5>2024 - 2024</h5>
                 <p class="company"><i class="bi bi-building"></i>Foundever</p>
                 <ul>
-                  <li>Support on banking services</li>
+                  <li>Assisted customers with questions about banking products, account services, transactions, and digital banking.</li>
+                  <li>Listened to customer concerns, clarified the issue, and guided them through the appropriate next steps.</li>
+                  <li>Followed account verification and privacy procedures, documented interactions, and escalated cases that needed specialized support.</li>
                 </ul>
               </div>
               <div class="resume-item">
@@ -531,7 +564,9 @@
                 <h5>2022 - 2022</h5>
                 <p class="company"><i class="bi bi-building"></i>Cheetah Digital by Marigold</p>
                 <ul>
-                  <li>Management of marketing campaigns</li>
+                  <li>Helped prepare and manage digital marketing campaigns, translating campaign briefs into platform-ready content and settings.</li>
+                  <li>Checked audience selections, links, content, and scheduling details to help campaigns meet their delivery requirements.</li>
+                  <li>Coordinated campaign tasks with teammates and investigated setup or delivery issues before launch.</li>
                 </ul>
               </div>
               <div class="resume-item">
@@ -539,7 +574,9 @@
                 <h5>2021 - 2022</h5>
                 <p class="company"><i class="bi bi-building"></i>Hakkoda</p>
                 <ul>
-                  <li>Cloud programming, database management and more</li>
+                  <li>Supported cloud-based data workflows and day-to-day data management tasks for project work.</li>
+                  <li>Used SQL and database concepts to organize, query, and validate data for downstream use.</li>
+                  <li>Worked with cloud services, for example Snowflake, and helped troubleshoot and document data process issues.</li>
                 </ul>
               </div>
               <div class="resume-item">
@@ -547,7 +584,9 @@
                 <h5>2021 - 2021</h5>
                 <p class="company"><i class="bi bi-building"></i>4Geeks</p>
                 <ul>
-                  <li>Back-end and Front-End programming (Mostly front-end)</li>
+                  <li>Built and updated front-end features with HTML, CSS, JavaScript, and Bootstrap.</li>
+                  <li>Contributed to both client-side and server-side development, with most work focused on the user interface.</li>
+                  <li>Tested pages and interactions, fixed layout and behavior issues, and refined the experience across screen sizes.</li>
                 </ul>
               </div>
               <div class="resume-item">
@@ -555,7 +594,9 @@
                 <h5>2020 - 2021</h5>
                 <p class="company"><i class="bi bi-building"></i>CreativeDrive</p>
                 <ul>
-                  <li>Keywords and content management for big companies</li>
+                  <li>Researched and organized keywords to support search-focused content planning for client websites.</li>
+                  <li>Reviewed and updated website copy and page content so it aligned with target search terms and content requirements.</li>
+                  <li>Helped maintain content across multiple client projects, checking pages for consistency and completeness.</li>
                 </ul>
               </div>
               <div class="resume-item">
@@ -563,7 +604,9 @@
                 <h5>2021 - 2021</h5>
                 <p class="company"><i class="bi bi-building"></i>KGB Engineering Private Limited </p>
                 <ul>
-                  <li>Content management and creation in the website of the business</li>
+                  <li>Created and edited website content describing the business, its services, and its work.</li>
+                  <li>Organized and published page updates to keep website information clear and current.</li>
+                  <li>Supported marketing content tasks by preparing web copy and checking how it appeared on the site.</li>
                 </ul>
               </div>
             </div>
@@ -615,8 +658,33 @@
     </section><!-- /Resume Section -->
 
   </main>
+
+  <footer id="footer" class="footer site-footer">
+    <div class="container footer-content">
+      <div class="footer-main">
+        <div class="footer-intro">
+          <p class="footer-eyebrow">THANK YOU FOR VISITING</p>
+          <h2>Miguel Estrada</h2>
+          <p>Web Developer &amp; Software Engineer</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#hero">Home</a>
+          <a href="#skills">Skills</a>
+          <a href="#resume">Resume</a>
+        </nav>
+        <p class="copyright">© Miguel Estrada. All rights reserved.</p>
+        <p class="footer-art-credit">Background artwork: <cite>Battle of Alexander versus Darius</cite>, Pietro da Cortona</p>
+      </div>
+    </div>
+  </footer>
+
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <button type="button" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top" title="Back to top">
+    <i class="bi bi-arrow-up-short" aria-hidden="true"></i>
+  </button>
 
   <!-- Preloader -->
   <div id="preloader"></div>
