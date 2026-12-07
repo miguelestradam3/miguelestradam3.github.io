@@ -147,6 +147,13 @@ h6 {
   background: var(--accent-color);
 }
 
+.header .social-links .hackerrank-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
 @media (min-width: 1200px) {
 
   .header~main {
